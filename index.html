@@ -1,0 +1,523 @@
+<!DOCTYPE html>
+<html lang="hy">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Նարեկի Սուրբ Մկրտություն</title>
+    
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="https://unpkg.com/aos@next/dist/aos.css" />
+    
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400;700&family=Noto+Sans+Armenian:wght@100;200;300;400;500&display=swap');
+        
+        * { 
+            box-sizing: border-box; 
+        }
+        
+        body, html { 
+            margin: 0; 
+            padding: 0; 
+            font-family: 'Noto Sans Armenian', sans-serif; 
+            background: #f7fbfd; 
+            color: #2c3e50; 
+            overflow-x: hidden; 
+            width: 100%; 
+            scroll-behavior: smooth; 
+        }
+        
+        .italic-text { 
+            font-family: 'Noto Sans Armenian', sans-serif; 
+            font-style: italic; 
+            font-weight: 300; 
+        }
+        
+        .cursive { 
+            font-family: 'Dancing Script', cursive; 
+        }
+
+        /* ԳԼԽԱՎՈՐ ԷԿՐԱՆ - FADE IN ԱՆԻՄԱՑԻԱՅՈՎ */
+        #hero-screen {
+            min-height: 100vh; 
+            width: 100%; 
+            display: flex; 
+            flex-direction: column; 
+            align-items: center; 
+            justify-content: center; 
+            padding: 40px 20px; 
+            background: #ffffff;
+        }
+        
+        .main-img-container {
+            width: 100%; 
+            max-width: 320px; 
+            height: 420px; 
+            overflow: hidden; 
+            border-radius: 24px; 
+            opacity: 0; 
+            transform: translateY(20px); 
+            transition: opacity 1.8s ease, transform 1.8s ease; 
+            box-shadow: 0 12px 35px rgba(186, 225, 255, 0.2);
+        }
+        
+        .main-img-container img { 
+            width: 100%; 
+            height: 100%; 
+            object-fit: cover; 
+        }
+        
+        .title-fade { 
+            opacity: 0; 
+            transform: translateY(15px); 
+            transition: opacity 1.5s ease, transform 1.5s ease; 
+            transition-delay: 0.8s; 
+            text-align: center; 
+            margin-top: 25px; 
+        }
+        
+        /* Թվերի հերթականությամբ հայտնվելը */
+        .date-sequence { 
+            display: flex; 
+            justify-content: center; 
+            gap: 6px; 
+            font-size: 1.4rem; 
+            letter-spacing: 3px; 
+            margin-top: 15px; 
+            font-weight: 200; 
+            color: #7f8c8d; 
+        }
+        
+        .date-num { 
+            opacity: 0; 
+            transform: scale(0.9); 
+            transition: opacity 0.8s ease, transform 0.8s ease; 
+        }
+        
+        /* Անիմացիաների ակտիվացման դասեր */
+        .visible .main-img-container { 
+            opacity: 1; 
+            transform: translateY(0); 
+        }
+        
+        .visible .title-fade { 
+            opacity: 1; 
+            transform: translateY(0); 
+        }
+        
+        .visible .dn1 { opacity: 1; transform: scale(1); transition-delay: 1.8s; }
+        .visible .dn2 { opacity: 1; transform: scale(1); transition-delay: 2.3s; }
+        .visible .dn3 { opacity: 1; transform: scale(1); transition-delay: 2.8s; }
+/* ԲԱԺԻՆՆԵՐԻ ՈՃԵՐԸ */
+        .section { 
+            padding: 80px 25px; 
+            text-align: center; 
+            background: #ffffff; 
+        }
+        
+        .bg-light-blue { 
+            background: #f2f8fc; 
+        }
+        
+        /* ԵՐԱԺՇՏՈՒԹՅԱՆ ՆՈՒՐԲ ԿՈՃԱԿ */
+        .music-box { 
+            margin: 25px 0; 
+            text-align: center; 
+        }
+        
+        .music-circle { 
+            width: 62px; 
+            height: 62px; 
+            border-radius: 50%; 
+            border: 1px solid #d4e6f1; 
+            background: #ffffff; 
+            display: inline-flex; 
+            align-items: center; 
+            justify-content: center; 
+            cursor: pointer; 
+            font-size: 1.1rem; 
+            color: #7fa8cc; 
+            transition: all 0.4s ease; 
+            box-shadow: 0 6px 20px rgba(186,225,255,0.15); 
+            outline: none;
+        }
+        
+        .music-circle:hover { 
+            background: #7fa8cc; 
+            color: #fff; 
+            border-color: #7fa8cc; 
+        }
+        
+        .music-lbl { 
+            font-size: 0.75rem; 
+            color: #7fa8cc; 
+            letter-spacing: 1px; 
+            margin-top: 10px; 
+            text-transform: uppercase; 
+        }
+
+        /* ՀԱՍՑԵՆԵՐԻ ԲԱԺԻՆ */
+        .address-card { 
+            margin-bottom: 60px; 
+            text-align: center; 
+        }
+        
+        .address-card:last-child { 
+            margin-bottom: 0; 
+        }
+        
+        .time-badge { 
+            font-size: 0.9rem; 
+            letter-spacing: 2px; 
+            color: #95a5a6; 
+            font-weight: 300; 
+            display: block; 
+            margin-bottom: 8px; 
+        }
+        
+        .location-title { 
+            font-size: 1.6rem; 
+            font-weight: 400; 
+            margin: 0 0 5px 0; 
+            color: #2c3e50; 
+        }
+        
+        .sub-location { 
+            font-size: 1.05rem; 
+            color: #7f8c8d; 
+            font-weight: 300; 
+            margin-bottom: 20px; 
+        }
+        
+        .content-frame { 
+            width: 100%; 
+            max-width: 320px; 
+            height: 240px; 
+            margin: 0 auto 20px auto; 
+            overflow: hidden; 
+            border-radius: 20px; 
+            box-shadow: 0 10px 25px rgba(186,225,255,0.12); 
+        }
+        
+        .content-frame img { 
+            width: 100%; 
+            height: 100%; 
+            object-fit: cover; 
+        }
+        
+        .map-btn { 
+            display: inline-flex; 
+            align-items: center; 
+            gap: 8px; 
+            font-size: 0.8rem; 
+            text-decoration: none; 
+            color: #7fa8cc; 
+            border-bottom: 1px solid #7fa8cc; 
+            padding-bottom: 4px; 
+            text-transform: uppercase; 
+            letter-spacing: 2px; 
+            font-weight: 400; 
+            transition: opacity 0.3s; 
+        }
+        
+        .map-btn:hover { 
+            opacity: 0.6; 
+        }
+
+        /* RSVP ԴԻԶԱՅՆ */
+        .rsvp-wrapper { 
+            max-width: 350px; 
+            margin: 0 auto; 
+            background: #ffffff; 
+            padding: 40px 24px; 
+            border-radius: 35px; 
+            box-shadow: 0 15px 45px rgba(186, 225, 255, 0.15); 
+            border: 1px solid #eef5f9; 
+            text-align: center; 
+        }
+        
+        .rsvp-headline { 
+            font-size: 3.8rem; 
+            margin: 0 0 10px 0; 
+            font-weight: 400; 
+            color: #7fa8cc; 
+        }
+        
+        .rsvp-deadline { 
+            font-size: 0.95rem; 
+            font-weight: bold; 
+            color: #2c3e50; 
+            line-height: 1.5; 
+            margin-bottom: 35px; 
+            padding: 0 10px; 
+        }
+        
+        .input-group { 
+            width: 100%; 
+            margin-bottom: 22px; 
+        }
+        
+        .rsvp-input { 
+            width: 100%; 
+            padding: 18px 22px; 
+            border: 1px solid #e1ecf4; 
+            border-radius: 18px; 
+            font-size: 0.95rem; 
+            font-family: inherit; 
+            color: #2c3e50; 
+            outline: none; 
+            background: #fbfdfe; 
+            transition: all 0.3s ease; 
+        }
+        
+        .rsvp-input::placeholder { 
+            color: #9cb2c6; 
+        }
+        
+        .rsvp-input:focus { 
+            border-color: #7fa8cc; 
+            background: #ffffff; 
+        }
+        
+        select.rsvp-input { 
+            appearance: none; 
+            background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='12' height='12' fill='%237fa8cc' viewBox='0 0 24 24'><path d='M7 10l5 5 5-5z'/></svg>"); 
+            background-repeat: no-repeat; 
+            background-position: right 22px center; 
+        }
+
+        /* ԹԱՅՄԵՐ RSVP-Ի ՏԱԿ */
+        .countdown-container { 
+            display: flex; 
+            justify-content: center; 
+            gap: 12px; 
+            margin-top: 50px; 
+        }
+        
+        .countdown-block { 
+            background: #ffffff; 
+            border-radius: 16px; 
+            padding: 14px 8px; 
+            min-width: 65px; 
+            box-shadow: 0 6px 18px rgba(186,225,255,0.08); 
+            border: 1px solid #eef5f9; 
+        }
+        
+        .countdown-num { 
+            font-size: 1.5rem; 
+            font-weight: 200; 
+            display: block; 
+            color: #2c3e50; 
+        }
+        
+        .countdown-lbl { 
+            font-size: 0.6rem; 
+            text-transform: uppercase; 
+            color: #9cb2c6; 
+            margin-top: 4px; 
+            display: block; 
+            letter-spacing: 1px; 
+        }
+
+        /* ՊԱՏԱՍԽԱՆԵԼ ԿՈՃԱԿ */
+        .action-btn { 
+            width: 100%; 
+            padding: 18px; 
+            background: #2c3e50; 
+            color: #ffffff; 
+            border: none; 
+            border-radius: 25px; 
+            font-size: 0.95rem; 
+            font-weight: 400; 
+            letter-spacing: 2px; 
+            text-transform: uppercase; 
+            cursor: pointer; 
+            margin-top: 8px; 
+            box-shadow: 0 6px 20px rgba(44,62,80,0.15); 
+            transition: background 0.3s; 
+        }
+        
+        .action-btn:hover { 
+            background: #7fa8cc; 
+        }
+    </style>
+</head>
+<body>
+
+    <audio id="main-audio" loop><source src="music.mp3" type="audio/mpeg"></audio>
+
+    <div id="hero-screen">
+        <div class="main-img-container">
+            <img src="picture.jpg" alt="Նարեկ">
+        </div>
+        <div class="title-fade">
+            <h1 class="italic-text" style="font-size: 2.2rem; margin: 0; color: #2c3e50; letter-spacing: 1px;">Նարեկի</h1>
+            <h2 class="italic-text" style="font-size: 1.8rem; margin: 5px 0 0 0; color: #7f8c8d; font-weight: 200;">Սուրբ Մկրտություն</h2>
+            
+            <div class="date-sequence">
+                <span class="date-num dn1">01 .</span>
+                <span class="date-num dn2">08 .</span>
+                <span class="date-num dn3">2026</span>
+            </div>
+        </div>
+    </div>
+
+    <section class="section bg-light-blue" style="padding: 40px 25px;">
+        <div class="music-box" data-aos="fade-up">
+            <button class="music-circle" id="playBtn" onclick="controlMusic()">
+                <i class="fas fa-play" id="playIcon"></i>
+            </button>
+            <div class="music-lbl" id="playTxt">Միացնել երաժշտությունը</div>
+        </div>
+    </section>
+
+    <section class="section" data-aos="fade-up">
+        <p class="italic-text" style="font-size: 1.25rem; color: #2c3e50; line-height: 2.2; max-width: 450px; margin: 0 auto; padding: 0 10px;">
+            «Սիրե՜լի ընկերներ և բարեկամներ,<br>սիրով հրավիրում ենք ձեզ<br>Նարեկի Սուրբ Մկրտությանը»
+        </p>
+    </section>
+
+    <section class="section bg-light-blue">
+        
+        <div class="address-card" data-aos="fade-up">
+            <span class="time-badge">14:00</span>
+            <h3 class="location-title">Եկեղեցի</h3>
+            <p class="sub-location">Մայր Աթոռ Սուրբ Էջմիածին</p>
+            <div class="content-frame"><img src="church.jpg" alt="Եկեղեցի"></div>
+            <a href="https://maps.google.com/?q=Mother+See+of+Holy+Etchmiadzin" target="_blank" class="map-btn">
+                Տեսնել Քարտեզում <i class="fas fa-long-arrow-alt-right"></i>
+            </a>
+        </div>
+
+        <hr style="border: 0; height: 1px; background: #d4e6f1; max-width: 150px; margin: 60px auto;">
+
+        <div class="address-card" data-aos="fade-up">
+            <span class="time-badge">17:30</span>
+            <h3 class="location-title">Ռեստորան</h3>
+            <p class="sub-location">New Dvin</p>
+            <div class="content-frame"><img src="restaurant.jpg" alt="Ռեստորան"></div>
+            <a href="https://maps.google.com/?q=New+Dvin+Restaurant+Yerevan" target="_blank" class="map-btn">
+                Տեսնել Քարտեզում <i class="fas fa-long-arrow-alt-right"></i>
+            </a>
+        </div>
+
+    </section>
+
+    <section class="section">
+        <div class="rsvp-wrapper" data-aos="fade-up">
+            <h2 class="rsvp-headline cursive">RSVP</h2>
+            <p class="rsvp-deadline">Խնդրում ենք հաստատել մինչև Հուլիսի 15-ը</p>
+            
+            <div class="input-group">
+                <input type="text" id="guest_name" class="rsvp-input" placeholder="Անուն Ազգանուն">
+            </div>
+            
+            <div class="input-group">
+                <select id="guest_status" class="rsvp-input">
+                    <option value="" disabled selected>Կկարողանա՞ք մասնակցել</option>
+                    <option value="Այո, սիրով կգամ">Այո, սիրով կգամ</option>
+                    <option value="Ցավոք, չեմ կարողանա">Ցավոք, չեմ կարողանա</option>
+                </select>
+            </div>
+            
+            <div class="input-group">
+                <input type="number" id="adults_count" class="rsvp-input" placeholder="Մեծերի քանակ">
+            </div>
+
+            <div class="input-group">
+                <input type="number" id="kids_count" class="rsvp-input" placeholder="Երեխաների քանակ">
+            </div>
+            
+            <div class="input-group">
+                <input type="text" id="guest_note" class="rsvp-input" placeholder="Մեկնաբանություն">
+            </div>
+            
+            <button class="action-btn" onclick="submitRSVPToWhatsApp()">Պատասխանել</button>
+        </div>
+
+        <div class="countdown-container" data-aos="fade-up">
+            <div class="countdown-block"><span id="days_val" class="countdown-num">00</span><span class="countdown-lbl">Օր</span></div>
+            <div class="countdown-block"><span id="hours_val" class="countdown-num">00</span><span class="countdown-lbl">Ժամ</span></div>
+            <div class="countdown-block"><span id="mins_val" class="countdown-num">00</span><span class="countdown-lbl">Րոպե</span></div>
+            <div class="countdown-block"><span id="secs_val" class="countdown-num">00</span><span class="countdown-lbl">Վրկ</span></div>
+        </div>
+    </section>
+<script src="https://unpkg.com/aos@next/dist/aos.js"></script>
+    <script>
+        // Անիմացիաների սկզբնավորում
+        AOS.init({ duration: 1200, once: true });
+
+        // Գլխավոր էկրանի սահուն հայտնվելը (Fade-In) էջը բացելիս
+        window.addEventListener('DOMContentLoaded', () => {
+            setTimeout(() => {
+                document.getElementById('hero-screen').classList.add('visible');
+            }, 150);
+        });
+
+        // ԵՐԱԺՇՏՈՒԹՅԱՆ ՄԻԱՑՈՒՄ / ԱՆՋԱՏՈՒՄ
+        const audioTrack = document.getElementById('main-audio');
+        const playBtn = document.getElementById('playBtn');
+        const playIcon = document.getElementById('playIcon');
+        const playTxt = document.getElementById('playTxt');
+
+        function controlMusic() {
+            if (audioTrack.paused) {
+                audioTrack.play().then(() => {
+                    playIcon.className = "fas fa-pause";
+                    playTxt.innerText = "Երաժշտությունը միացված է";
+                }).catch(err => console.log("Playback error or interaction missing"));
+            } else {
+                audioTrack.pause();
+                playIcon.className = "fas fa-play";
+                playTxt.innerText = "Միացնել երաժշտությունը";
+            }
+        }
+
+        // ՀԵՏՀԱՇՎԱՐԿԻ ԹԱՅՄԵՐ (Մինչև Օգոստոս 1, 2026, ժամը 14:00)
+        const eventDate = new Date("August 1, 2026 14:00:00").getTime();
+        
+        setInterval(() => {
+            const currentTime = new Date().getTime();
+            const timeDifference = eventDate - currentTime;
+            
+            if (timeDifference > 0) {
+                document.getElementById('days_val').innerText = Math.floor(timeDifference / 86400000);
+                document.getElementById('hours_val').innerText = Math.floor((timeDifference % 86400000) / 3600000);
+                document.getElementById('mins_val').innerText = Math.floor((timeDifference % 3600000) / 60000);
+                document.getElementById('secs_val').innerText = Math.floor((timeDifference % 60000) / 1000);
+            } else {
+                document.getElementById('days_val').innerText = "00";
+                document.getElementById('hours_val').innerText = "00";
+                document.getElementById('mins_val').innerText = "00";
+                document.getElementById('secs_val').innerText = "00";
+            }
+        }, 1000);
+
+        // RSVP ՊԱՏԱՍԽԱՆԸ WHATSAPP-ՈՎ ՈՒՂԱՐԿԵԼՈՒ ՖՈՒՆԿՑԻԱ
+        function submitRSVPToWhatsApp() {
+            const name = document.getElementById('guest_name').value.trim();
+            const status = document.getElementById('guest_status').value;
+            const adults = document.getElementById('adults_count').value || 0;
+            const kids = document.getElementById('kids_count').value || 0;
+            const note = document.getElementById('guest_note').value.trim() || "Չկա";
+
+            if (!name || !status) {
+                alert("Խնդրում ենք լրացնել Անուն Ազգանուն դաշտը և ընտրել մասնակցությունը։");
+                return;
+            }
+
+            // Այստեղ տեղադրիր այն հեռախոսահամարը, որին պետք է գան պատասխանները (օրինակ՝ 37494xxxxxx)
+            const phoneTarget = "374XXXXXXXXX"; 
+
+            const textMessage = `🕊️ *RSVP Պատասխան - Մկրտություն (Նարեկ)* 🕊️%0A%0A` +
+                                `👤 *Հյուր:* ${name}%0A` +
+                                `❓ *Կմասնակցի՞:* ${status}%0A` +
+                                `👨‍🦳 *Մեծերի քանակ:* ${adults}%0A` +
+                                `👶 *Երեխաների քանակ:* ${kids}%0A` +
+                                `💬 *Մեկնաբանություն:* ${note}`;
+
+            const finalUrl = `https://api.whatsapp.com/send?phone=${phoneTarget}&text=${textMessage}`;
+            window.open(finalUrl, '_blank');
+        }
+    </script>
+</body>
+</html>
